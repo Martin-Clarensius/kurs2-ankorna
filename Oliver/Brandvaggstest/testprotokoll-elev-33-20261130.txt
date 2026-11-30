@@ -1,0 +1,3 @@
+Testar från elev-33 (Per) – körd manuellt 2026-11-30
+id,forvantat,faktiskt,resultat
+TEAM-in-nek,tyst,tyst (rc=124),PASS
