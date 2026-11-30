@@ -19,21 +19,23 @@
 | ID | Källa | Mål | Protokoll | Port | Riktning | Beslut |
 |---|---|---|---|---|---|---|
 | F1 | Internet | Webb / DMZ | TCP | 443 | In | Tillåt |
-| F2 | Webb / DMZ | Applikation | TCP | 80 | Ut/In | Tillåt |
-| F3 | Applikation | Databas | TCP | 5432 | Ut/In | Tillåt |
-| F4 | Godkända servrar | Loggserver | TCP | 514| Ut/In | Tillåt |
-| F2 | Webb / DMZ | Applikation | TCP | 80 | Ut/In | Tillåt |
-| F3 | Applikation | Databas | TCP | 5432 | Ut/In | Tillåt |
-| F4 | Godkända servrar | Loggserver | TCP | 514| Ut/In | Tillåt |
-| F2 | Webb / DMZ | Applikation | TCP | Ej bestämd | Ut/In | Tillåt |
-| F3 | Applikation | Databas | TCP | Ej bestämd | Ut/In | Tillåt |
-| F4 | Godkända servrar | Loggserver | TCP | Ej bestämd | Ut/In | Tillåt |
+| F4 | Godkända servrar | Loggserver | TCP | 514 | Ut/In | Tillåt |
 | F5 | Jump-server | Management | TCP | 22 | In | Tillåt |
 | F6 | Management | Godkända servrar | TCP | 22 | Ut/In | Tillåt |
 | F7 | Internet | Databas | Alla | Alla | In | Neka |
 | F8 | Internet | Management | Alla | Alla | In | Neka |
 | F9 | Webb / DMZ | Databas | Alla | Alla | Mellan zoner | Neka |
 | F10 | Övriga källor | Övriga mål | Alla | Alla | In/Ut | Neka |
+
+### Borttagna eller ej aktiva flöden
+
+**F2 – Borttaget enligt gruppens beslut**
+
+Gruppen har beslutat att ingen applikationsserver ska finnas i den aktuella zonmodellen. Därför tas F2-regeln för TCP 80 bort. Den tidigare mål-IP-adressen `10.40.2.34` tillhör ingen server i teamet. Det finns därför inget godkänt mål för trafikflödet.
+
+**F3 – Inte aktivt**
+
+F3 avser trafik från Applikation till Databas på TCP-port 5432. Eftersom gruppen har beslutat att ingen applikationsserver ska finnas är flödet inte aktivt. Regeln ska inte tillåta trafik innan gruppen fattat ett nytt beslut.
 
 ## Driftflöden
 
