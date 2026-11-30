@@ -1,0 +1,5 @@
+Testar från jump med testfall.csv
+id,forvantat,faktiskt,resultat
+D1-till,oppen,oppen (7 ms),PASS
+D1-nek,tyst,tyst (3002 ms),PASS
+Klart: 2 PASS, 0 FAIL

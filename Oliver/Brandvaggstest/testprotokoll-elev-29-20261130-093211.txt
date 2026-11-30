@@ -1,0 +1,10 @@
+Testar från elev-29 med testfall.csv
+id,forvantat,faktiskt,resultat
+D3-till,oppen,oppen (10 ms),PASS
+D3-nek,tyst,tyst (3009 ms),PASS
+F4-till,oppen,oppen (13 ms),PASS
+F4-nek,tyst,tyst (3009 ms),PASS
+D7-till,oppen,oppen (16 ms),PASS
+D7-nek,tyst,tyst (3009 ms),PASS
+TEAM-ut-nek,tyst,tyst (3010 ms),PASS
+Klart: 7 PASS, 0 FAIL
