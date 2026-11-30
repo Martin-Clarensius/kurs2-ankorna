@@ -37,3 +37,48 @@ Följande kontroller genomfördes:
 ## Slutsats
 
 F2 har tagits bort från konfigurationsfilen och den aktiva brandväggen. Ändringen följer gruppens beslut att inte ha någon applikationsserver. Syntaxkontrollen har godkänts och den automatiska inläsningen av konfigurationsfilen är konfigurerad.
+## Testresultat – 30 november 2026
+
+### 1. Ping-test
+Kommando:
+`ping -c 3 10.40.2.34`
+
+Resultat:
+- 3 paket skickades.
+- 0 paket mottogs.
+- 100 % paketförlust.
+
+### 2. TCP-test
+Kommando:
+`curl -v --connect-timeout 5 http://10.40.2.34/`
+
+Resultat:
+- Anslutningsförsök till TCP-port 80.
+- Anslutningen nådde timeout efter 5 sekunder.
+- Ingen anslutning upprättades.
+
+### 3. Brandväggslogg
+Kommando:
+`sudo journalctl -k --since "10 minutes ago" | grep 'ZON-UT-DROP'`
+
+Resultat:
+- Tre ICMP-paket nekades och loggades.
+- Tre TCP SYN-paket till port 80 nekades och loggades.
+- Källa: 10.40.2.3.
+- Destination: 10.40.2.34.
+- TCP-destinationport: 80.
+- Tidsstämplar för TCP: 09:33:11, 09:33:12 och 09:33:14.
+
+### 4. Paketfångst
+`tcpdump` avslutades med Ctrl+C.
+
+Resultat:
+- 0 packets captured.
+- 4 packets received by filter.
+- 0 packets dropped by kernel.
+
+Paketfångsten gav inte tillräcklig evidens för att visa paketen. Brandväggsloggen användes därför för att verifiera att trafiken nekades.
+
+## Slutsats efter testerna
+
+Testerna visar att trafik från 10.40.2.3 till 10.40.2.34 på TCP-port 80 nekas och registreras i ZON-UT-DROP. Detta stämmer med gruppens beslut att inte ha någon applikationsserver och att ta bort F2.
