@@ -1,0 +1,6 @@
+Mon Nov 30 02:18:41 PM UTC 2026
+id,port,forvantat,faktiskt
+D1,22,oppen,oppen
+D1,8080,tyst,tyst
+D8,80,tyst,tyst
+D9,7534,tyst,tyst
