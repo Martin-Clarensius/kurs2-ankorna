@@ -1,0 +1,13 @@
+id,kalla,destination,port,protokoll,riktning,forvantat,faktiskt
+D3-till,elev-29,185.12.64.1,53,tcp,ut,oppen,
+D3-nek,elev-29,8.8.8.8,53,tcp,ut,tyst,
+F4-till,elev-29,172.20.1.58,6514,tcp,ut,oppen,
+F4-nek,elev-29,172.20.1.58,514,tcp,ut,tyst,
+D7-till,elev-29,146.75.122.132,443,tcp,ut,oppen,
+D7-nek,elev-29,1.1.1.1,443,tcp,ut,tyst,
+TEAM-ut-nek,elev-29,172.20.1.134,22,tcp,ut,tyst,
+D1-till,jump,172.20.1.129,22,tcp,in,oppen,
+D1-nek,jump,172.20.1.129,7529,tcp,in,tyst,
+TEAM-in-nek,elev-33,172.20.1.129,22,tcp,in,tyst,
+D2-till,ctf,172.20.1.129,22,tcp,in,oppen,
+D9-till,ctf,172.20.1.129,7529,tcp,in,oppen,
