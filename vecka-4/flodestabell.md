@@ -59,3 +59,39 @@ F3 avser trafik från Applikation till Databas på TCP-port 5432. Eftersom grupp
 
 **Säkerhetsprincip:** All trafik som inte uttryckligen tillåts ska nekas (default deny).
 
+
+## D4 – Begränsning av NTP (30 november 2026)
+
+**Syfte:** Begränsa utgående NTP-trafik till verifierade NTP-servrar i stället för att tillåta UDP port 123 till alla adresser.
+
+**NTP-konfiguration:** `ntp.hetzner.com`
+
+**Verifierade IPv4-adresser vid kontrollen:**
+- `213.239.239.164`
+- `213.239.239.165`
+- `213.239.239.166`
+
+**Ny nftables-regel:**
+
+```nft
+ip daddr { 213.239.239.164, 213.239.239.165, 213.239.239.166 } udp dport 123 accept
+
+```
+
+**Verifiering:**
+- Syntaxkontroll med nft -c godkänd.
+- Regeln laddades med nft -f.
+- Aktiv brandvägg visade de tre tillåtna adresserna.
+- chronyc visade 213.239.239.164 som vald tidskälla (^*).
+- nftables var aktiverad vid uppstart.
+- Efter omstart fanns D4-regeln kvar och NTP fungerade.
+
+**Observera:** DNS-adresserna kan ändras och behöver kontrolleras vid framtida ändringar.
+
+
+
+
+
+
+
+
