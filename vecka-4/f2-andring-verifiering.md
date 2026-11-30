@@ -82,3 +82,72 @@ Paketfångsten gav inte tillräcklig evidens för att visa paketen. Brandväggsl
 ## Slutsats efter testerna
 
 Testerna visar att trafik från 10.40.2.3 till 10.40.2.34 på TCP-port 80 nekas och registreras i ZON-UT-DROP. Detta stämmer med gruppens beslut att inte ha någon applikationsserver och att ta bort F2.
+## Verifiering efter omstart – 30 november 2026
+
+### 1. Omstart av servern
+
+Servern elev-03 startades om med:
+
+`sudo reboot`
+
+Efter omstarten anslöt vi igen via SSH och kontrollerade brandväggens aktiva regler.
+
+Kommando:
+
+`sudo nft list ruleset`
+
+Resultat:
+- F2-regeln var fortfarande borttagen.
+- Den gamla mål-IP-adressen `10.40.2.34` fanns inte i någon aktiv tillåt-regel.
+- Input-policy var `drop`.
+- Output-policy var `drop`.
+- Loggregeln `ZON-UT-DROP` fanns kvar.
+
+### 2. TCP-test efter omstart
+
+Kommando:
+
+`curl -v --connect-timeout 5 http://10.40.2.34/`
+
+Resultat:
+- Anslutning försökte nå `10.40.2.34:80`.
+- Anslutningen nådde timeout efter cirka 5 sekunder.
+- Ingen anslutning upprättades.
+
+### 3. Kontroll av brandväggsloggen
+
+Kommando:
+
+`sudo journalctl -k --since "15 minutes ago" | grep 'ZON-UT-DROP'`
+
+Tre TCP SYN-paket registrerades:
+
+| Tid | Källa | Destination |
+|---|---|---|
+| 09:49:13 | 10.40.2.3 | 10.40.2.34:80 |
+| 09:49:14 | 10.40.2.3 | 10.40.2.34:80 |
+| 09:49:16 | 10.40.2.3 | 10.40.2.34:80 |
+
+Samtliga registrerades med `ZON-UT-DROP`.
+
+### 4. Paketfångst med tcpdump
+
+Kommando:
+
+`sudo tcpdump -ni eth2 -Q out -vvv 'dst host 10.40.2.34 and tcp dst port 80'`
+
+Resultat:
+
+- 0 packets captured
+- 0 packets received by filter
+- 0 packets dropped by kernel
+
+Paketfångsten visade inga matchande paket. Därför används brandväggsloggen som bevis för att TCP SYN-paketen nekades.
+
+### 5. Slutsats
+
+Efter en faktisk omstart är F2 fortfarande borttagen från den aktiva brandväggen.
+
+TCP-trafik från `10.40.2.3` till `10.40.2.34` på port 80 nekas och registreras i `ZON-UT-DROP`.
+
+Resultaten följer gruppens beslut att ingen applikationsserver ska finnas i den aktuella zonmodellen.
