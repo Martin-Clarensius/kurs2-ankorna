@@ -34,7 +34,7 @@ Grundregler i samma kedja:
 Grundregler i samma kedja:
 - `ct state established,related accept` – svar på tillåten inkommande trafik (till exempel SSH och webbsidan i D8)
 - `oif "lo" accept` – trafik inom servern själv
-- Sist: allt annat loggas med prefixet `ZONE-UT-DROP` (högst 10 per minut) och släpps av policyn
+- Sist: allt annat loggas med prefixet `ZON-UT-DROP` (högst 10 per minut) och släpps av policyn
 
 ## Molnbrandväggen hos Hetzner (`itsx26-elev-34`)
 

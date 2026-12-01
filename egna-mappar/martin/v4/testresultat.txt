@@ -13,3 +13,33 @@ D5-nek      ZON-UT-DROP OUT=eth1 DST=172.20.1.58 DPT=8080
 D3-nek      ZON-UT-DROP OUT=eth0 DST=8.8.8.8 DPT=53
 D7-nek      ZON-UT-DROP OUT=eth0 DST=1.1.1.1 DPT=80
 F10-nek-ut  nekad (tyst, 3002 ms), ej loggad: limit rate burst 5 var slut
+
+--- Ny körning 2026-11-30 efter rättning (tider i UTC) ---
+
+Utgående, från elev-34:
+Mon Nov 30 02:16:02 PM UTC 2026
+id,forvantat,faktiskt
+D5,tyst,tyst (3003 ms)
+D5,tyst,tyst (3002 ms)
+F4,oppen,oppen (3 ms)
+D3,oppen,oppen (3 ms)
+D3,tyst,tyst (3002 ms)
+D7,oppen,oppen (9 ms)
+D7,tyst,tyst (3002 ms)
+F10,tyst,tyst (3002 ms)
+
+Inkommande, från jump:
+Mon Nov 30 02:18:41 PM UTC 2026
+id,port,forvantat,faktiskt
+D1,22,oppen,oppen
+D1,8080,tyst,tyst
+D8,80,tyst,tyst
+D9,7534,tyst,tyst
+
+Inkommande, från management (10.40.2.99), körd av kollega 2026-11-30 före 17:57 svensk tid:
+id,port,forvantat,faktiskt
+F4,514,tyst,tyst
+F6,22,oppen,oppen
+F6,8080,tyst,tyst
+
+Inte testat: D2, D8 och D9 tillåtna från ctf.

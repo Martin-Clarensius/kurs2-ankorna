@@ -1,0 +1,10 @@
+Mon Nov 30 02:15:46 PM UTC 2026
+id,forvantat,faktiskt
+D5,tyst,tyst (3002 ms)
+D5,tyst,tyst (3002 ms)
+F4,oppen,oppen (4 ms)
+D3,oppen,oppen (6 ms)
+D3,tyst,tyst (3003 ms)
+D7,oppen,oppen (9 ms)
+D7,tyst,tyst (3002 ms)
+F10,tyst,tyst (3003 ms)
