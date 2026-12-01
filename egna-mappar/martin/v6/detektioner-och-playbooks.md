@@ -127,9 +127,9 @@ Observationer och slutsatser hålls i olika fält i triageloggen.
 | Del | Innehåll |
 |---|---|
 | Händelse | Trafik som flödestabellen inte tillåter och som paketfiltret därför stoppar och loggar |
-| Loggkälla | Brandväggsloggen: nftables, kedja `hook output` (policy drop), loggregel `limit rate 10/minute burst 5 packets log prefix "ZONE-UT-DROP" level info`. Prefixet saknar avslutande mellanslag, så i loggen sitter det ihop med nästa fält: `ZONE-UT-DROPIN= OUT=...`. Därför fungerar sökningen på `ZONE-UT-DROPIN`. (Inkommande kedja: `hook input`, policy drop, prefix `ZON-IN-DROP`.) |
+| Loggkälla | Brandväggsloggen: nftables, kedja `hook output` (policy drop), loggregel `limit rate 10/minute burst 5 packets log prefix "ZON-UT-DROP " level info`. Prefixet slutar med mellanslag, så i loggen står det `ZON-UT-DROP IN= OUT=...`. Sökningen görs på `ZON-UT-DROP`. (Inkommande kedja: `hook input`, policy drop, prefix `ZON-IN-DROP `.) |
 | Fält | `full_log` (innehåller loggprefixet och `SRC=`, `DST=`, `PROTO=`, `DPT=`), `location`, `timestamp` |
-| Faktiska värden | Loggprefix `ZONE-UT-DROPIN`; testflöde `DST=1.1.1.1`, `DPT=8080` |
+| Faktiska värden | Loggprefix `ZON-UT-DROP`; testflöde `DST=1.1.1.1`, `DPT=8080` |
 | Gränsfall som inte ska träffa | Uppdateringstrafiken från dnf till `DST=146.75.122.132`, `DPT=443`, som undantas med `must_not` |
  
 ### Detektion
@@ -139,7 +139,7 @@ Observationer och slutsatser hålls i olika fält i triageloggen.
 | Monitornamn | `elev-34 zonöverträdelse (zon-ut-drop)` |
 | Typ | Per query monitor, Extraction Query |
 | Index | `wazuh-archives-*` (ingen standardregel larmar på posten) |
-| Fråga | `full_log` innehåller `ZONE-UT-DROPIN`, `location` *elev-34*, de senaste 5 min, `must_not` DST=146.75.122.132 och DPT=443 |
+| Fråga | `full_log` innehåller `ZON-UT-DROP`, `location` *elev-34*, de senaste 5 min, `must_not` DST=146.75.122.132 och DPT=443 |
 | Trigger | `zonöverträdelse`: `ctx.results[0].hits.total.value > 0` |
 | Körintervall | 1 minut |
 | Brus i normaltrafik | 0 träffar (sökt 2026-11-11 08:00–09:00, alltså även 08:06–08:37) |
@@ -155,6 +155,7 @@ Observationer och slutsatser hålls i olika fält i triageloggen.
 | Tid enligt `date` | 2026-11-12 09:34:09 UTC (10:34:09 svensk tid) |
 | Larmets starttid | 2026-11-12 10:34 (Completed 10:39) |
 | Övriga larm samma dag | 09:32–09:40 och 09:55–10:00: egna tester |
+| Nytt test efter byte av loggprefix | Samma kommando 2026-12-01 09:05:40 UTC (10:05:40 svensk tid). Larm 2026-12-01 10:06 svensk tid (Active) |
 | Bevis | Se bilderna nedan |
  
 ![D2: monitor och larm 10:34](bilder/d2-monitor-larm.png)
@@ -170,7 +171,7 @@ Observationer och slutsatser hålls i olika fält i triageloggen.
 - Ha flödestabellen (milstolpe 3/4) öppen. Den avgör vad som är tillåtet.
 **2. Detektion och analys**
 1. Anteckna larmets starttid.
-2. Gå till Discover → `wazuh-archives-*` och sätt ±15 min. Filtrera: `location: *elev-34* and full_log: "ZONE-UT-DROPIN"`.
+2. Gå till Discover → `wazuh-archives-*` och sätt ±15 min. Filtrera: `location: *elev-34* and full_log: "ZON-UT-DROP"`.
 3. **Vad har hänt?** Läs `SRC`, `DST`, `PROTO` och `DPT` ur `full_log` och notera antal poster och tidsspann. *(observationer)*
 4. Jämför med flödestabellen: finns flödet där? Är målet ett känt legitimt mål som saknas i tabellen?
 5. **Vad har berörts?** Trafiken stoppades redan, så frågan är *vem på servern* som försökte. Paketfiltrets logg visar ingen process. Logga in på elev-34 och leta efter processen, till exempel med `ss -tunap` (om den fortfarande försöker) och i loggarna runt tidpunkten.
@@ -371,7 +372,7 @@ Blockering och inneslutning i playbookarna görs i båda lagren.
 | Kedja | Policy | Tillåtet (flöde i flödestabellen) |
 |---|---|---|
 | `in` (hook input) | drop | established/related, lo, SSH tcp 22 från 172.20.1.2 (D1, jump), SSH tcp 22 från 172.20.1.10 (D2, ctf-kontroll). Övrigt loggas med prefix `ZON-IN-DROP`. |
-| `ut` (hook output) | drop | established/related, lo, DNS 53 till 185.12.64.1/.2 (D3), syslog tcp 514 till 172.20.1.58 (D5), DHCP (D6), NTP udp 123 till 2.28.43.156 och 213.239.239.0/24 (D4), syslog-TLS tcp 6514 till 172.20.1.58 (F4). Övrigt loggas med prefix `ZONE-UT-DROP`. |
+| `ut` (hook output) | drop | established/related, lo, DNS 53 till 185.12.64.1/.2 (D3), DHCP (D6), NTP udp 123 till 2.28.43.156 och 213.239.239.0/24 (D4), syslog-TLS tcp 6514 till 172.20.1.58 (F4), paketuppdateringar tcp 443 till 146.75.122.132 (D7). Övrigt loggas med prefix `ZON-UT-DROP `. |
  
 **Lager 2 – molnplattformen** (`moln status` i ssh jump): privat nät `itsx26-team-2` 10.40.2.0/24. elev-34 har 172.20.1.134 och 10.40.2.82. Molnbrandväggen `itsx26-elev-34` har två regler: ut tcp 443 till 0.0.0.0/0 (D7 Paketuppdateringar) och ut udp 123 till 0.0.0.0/0 (D4 NTP).
  
