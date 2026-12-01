@@ -36,4 +36,10 @@ D1,8080,tyst,tyst
 D8,80,tyst,tyst
 D9,7534,tyst,tyst
 
-Inte testat: F4 och F6 från management (10.40.2.98). D2, D8 och D9 tillåtna från ctf.
+Inkommande, från management (10.40.2.99), körd av kollega 2026-11-30 före 17:57 svensk tid:
+id,port,forvantat,faktiskt
+F4,514,tyst,tyst
+F6,22,oppen,oppen
+F6,8080,tyst,tyst
+
+Inte testat: D2, D8 och D9 tillåtna från ctf.

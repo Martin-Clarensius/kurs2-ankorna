@@ -3,6 +3,6 @@ D1,jump,172.20.1.134,22,tcp,in,oppen,oppen
 D1,jump,172.20.1.134,8080,tcp,in,tyst,tyst
 D8,jump,172.20.1.134,80,tcp,in,tyst,tyst
 D9,jump,172.20.1.134,7534,tcp,in,tyst,tyst
-F4,10.40.2.98,10.40.2.82,514,tcp,in,tyst,
-F6,10.40.2.98,10.40.2.82,22,tcp,in,oppen,
-F6,10.40.2.98,10.40.2.82,8080,tcp,in,tyst,
+F4,10.40.2.99,10.40.2.82,514,tcp,in,tyst,tyst
+F6,10.40.2.99,10.40.2.82,22,tcp,in,oppen,oppen
+F6,10.40.2.99,10.40.2.82,8080,tcp,in,tyst,tyst

@@ -9,8 +9,9 @@
 | D8 | in | 172.20.1.10 (ctf) | min server | tcp/80 | värd | nft in "D8" | nej | tillåtet ej testat; nekad från jump testad |
 | D9 | in | 172.20.1.10 (ctf) | min server | tcp/7534 | värd | nft in "D9" | nej | tillåtet ej testat; nekad från jump testad |
 | F4 | ut | min server | 172.20.1.58 | tcp/6514 | värd | nft ut "F4" | nej | testad: öppen |
-| F6 | in | Management 10.40.2.96/28 via eth2 | min server | tcp/22 | värd | nft in "F6" | nej | implementerad, ej testad |
+| F6 | in | Management 10.40.2.96/28 via eth2 | min server | tcp/22 | värd | nft in "F6" | nej | testad från management (10.40.2.99): tcp/22 öppen, tcp/8080 tyst |
 | F10 | in/ut | övriga | övriga | alla | värd | policy drop + loggregel | ZON-IN-DROP / ZON-UT-DROP | testad (ut och in): nekad trafik blir tyst |
 
 Uppdaterad 2026-11-30 (utkast av AI utifrån dagens regelverk och tester).
 Borttaget: D5 (ut tcp/514) och F4 in (tcp/514). Loggarna går med TLS på tcp/6514.
+Tcp/514 in testad från management (10.40.2.99): tyst.
