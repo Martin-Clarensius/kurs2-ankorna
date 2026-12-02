@@ -5,7 +5,9 @@ AI-verktyg: Claude
 
 ## Hur jag har använt AI
 
-⟨fylls i i slutet av veckan⟩
+Utkast skrivet av Claude (AI) utifrån loggen i den här filen.
+
+Jag använde AI den 30 november för att planera efter Peters återkoppling på den muntliga valideringen och för att rätta loggprefixen, lägga till `ct state invalid drop` och rätta testfallen. Den 2 december har AI skrivit utkast till korsningstabell, körschema och beslutslista. Kommandona körde jag själv på servern, och jag bestämde att utgå från regelverket som körs och att port 514 inte ska användas.
 
 ---
 
@@ -69,4 +71,4 @@ Jag bollade problemen med AI steg för steg. AI gav förslag och kommandon, och 
 
 ## Reflektion
 
-⟨fylls i i slutet av veckan⟩
+AI gav ett återställningskommando som bara skulle köras om inloggningen misslyckades, utan att skriva att det skulle stå för sig, så jag körde det i fel fönster och gjorde om ändringen. Testfallen D5 och D7 var inaktuella och rättades mot regelverket. Utdata från servern och `diff` avgjorde vad som gällde, inte AI:ns förslag.

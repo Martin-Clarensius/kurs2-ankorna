@@ -176,7 +176,7 @@ $ cat /etc/logrotate.d/rsyslog
 }
 ```
 
-**Centralt:** [OBS, fyll i: okänd, styrs av loggservern. Teamet har ingen åtkomst att kontrollera. Fråga läraren om du vill ha ett exakt värde.]
+**Centralt:** Okänd. Lagringstiden styrs av loggservern, och teamet har ingen åtkomst att kontrollera den.
 
 ### 4) Vad händer när mottagaren är onåbar?
 
@@ -194,7 +194,7 @@ Belägg:
 - Efter omstarten 12:00:51 skickades EFTER-OMSTART (12:01:09) och EFTER-OMSTART2 (12:01:59). De kom fram först 12:03:07, när anslutningen var uppe. Inga händelser tappades.
 - Med en ren minneskö hade händelserna försvunnit vid omstart av rsyslog.
 
-**När gränsen 100 MB nås:** [OBS, fyll i: kör `man rsyslog.conf | grep -n -i -A4 maxdiskspace` på elev-34 eller fråga läraren, och skriv det du hittar.]
+**När gränsen 100 MB nås:** Kön slutar växa. rsyslog bromsar då det som skickar in nya meddelanden. Meddelanden kastas bara om `queue.discardMark` och `queue.discardSeverity` eller `queue.timeoutEnqueue` är inställda. Ingen av dem står i `50-tls.conf` som den är beskriven ovan. Källa: rsyslogs dokumentation, "Understanding rsyslog Queues" (docs.rsyslog.com/doc/concepts/queues.html). `man rsyslog.conf` på elev-34 innehåller inte `maxdiskspace` (sökningen gav ingen träff 2026-12-02), så uppgiften kommer från den webbsidan och inte från servern.
 
 ### 5) Vem kan läsa loggarna?
 

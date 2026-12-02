@@ -8,7 +8,6 @@ AI-verktyg: Claude (och en tidigare AI-chatt, "Ledare", för händelse 1–2 och
  
 Jag har använt AI som en studiekamrat att bolla idéer med när jag fastnade, och som stöd för att strukturera dokumentationen. Alla kommandon har jag kört själv, alla monitorer har jag byggt själv i Wazuh, och alla siffror och värden i dokumentationen kommer från min egen miljö. När AI:ns förslag inte stämde med det jag såg i loggen eller terminalen har jag gått på det jag själv såg.
  
-Hela konversationen finns sparad ⟨länk eller fil⟩.
  
 ---
  
