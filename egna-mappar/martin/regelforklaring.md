@@ -14,7 +14,7 @@ Grundidén är att allt som inte uttryckligen tillåts stoppas (policy drop). Ta
 | `ct state established,related accept` | Släpper in svar på trafik som servern själv startat och trafik som hör till en redan tillåten anslutning | Annars hade inga svar kommit tillbaka |
 | `ct state invalid drop` | Stoppar paket som inte hör till någon giltig anslutning | ⟨egen motivering⟩ |
 | `iif "lo" accept` | Tillåter trafik inne i servern själv (localhost) | Tjänster på servern pratar med varandra, och testet `nc 127.0.0.1` kräver det |
-| Sista regeln: `limit rate 10/minute burst 5 log prefix "ZON-IN-DROP"` | Loggar stoppad inkommande trafik, högst 10 per minute | Skyddar loggen från att svämmas över. Därför loggas inte allt som stoppas |
+| Sista regeln: `limit rate 10/minute burst 5 log prefix "ZON-IN-DROP "` (med avslutande mellanslag) | Loggar stoppad inkommande trafik, högst 10 per minute | Skyddar loggen från att svämmas över. Därför loggas inte allt som stoppas |
 
 ### Inkommande flöden
 | ID | Regel | Varför | Kontroll |
@@ -33,7 +33,7 @@ Grundidén är att allt som inte uttryckligen tillåts stoppas (policy drop). Ta
 | D4 | NTP (udp 123) till 2.28.43.156 och 213.239.239.0/24 | Rätt klocka, vilket loggar och TLS-certifikat kräver | ⟨egen motivering och kontroll⟩ |
 | F4 | tcp 6514 till loggservern 172.20.1.58 | Loggar skickas krypterade med TLS till den centrala loggservern. Port 514 används inte längre | Loggarna kommer fram i Wazuh ⟨bekräfta⟩ |
 | D7 | tcp 443 till 146.75.122.132 (Rockys paketserver) | Paketuppdateringar. `sepolicy generate` kräver samma utgående trafik som `dnf` | `sudo dnf makecache` fungerade efter att regeln lagts till. Före regeln gav det timeout. Då blev kommandot bara stående och laddade |
-| (sista regeln) | `limit rate 10/minute ... log prefix "ZON-UT-DROP"` | Samma som i `in`: begränsad loggning av stoppad utgående trafik | |
+| (sista regeln) | `limit rate 10/minute ... log prefix "ZON-UT-DROP "` (med avslutande mellanslag) | Samma som i `in`: begränsad loggning av stoppad utgående trafik | |
 
 ### Molnbrandväggen hos Hetzner (`itsx26-elev-34`)
 | Regel | Vad | Kommentar |

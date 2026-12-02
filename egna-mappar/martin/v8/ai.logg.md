@@ -5,7 +5,9 @@ AI-verktyg: Claude
 
 ## Hur jag har använt AI
 
-⟨fylls i i slutet av veckan⟩
+Utkast skrivet av Claude (AI) utifrån dokumenterad användning.
+
+Veckans AI-användning till teamrepot var avvikelselistan (`avvikelselista.md`): tshark-kommandon, jämförelse mot baslinjen, ett utkast till tidslinje, ändringsförslag och en tabell med dömda AI-förslag. Jag valde Wireshark framför tshark och bestämde att min fångst skulle vara huvudfallet. Peter gav muntligt klartecken till att AI fick läsa fångsten och baslinjen, och jag körde kommandona och granskade filen själv innan den sparades i min gren.
 
 ---
 
@@ -19,4 +21,4 @@ Tiderna är svensk tid. "Prompt" är vad jag frågade, "AI:ns svar" är en kort 
 
 ## Reflektion
 
-⟨fylls i i slutet av veckan⟩
+AI:ns tolkning av baslinjens länktyp (SLL2) var fel, så den rapporterade först att baslinjen bara innehöll ICMP. AI rättade det själv. Det visar att jag behöver kontrollera siffror och paketnummer i Wireshark innan jag står för dem. Tidslinjens kolumner för loggpost, larm och lucka är ännu inte ifyllda med sökningar i Wazuh.
