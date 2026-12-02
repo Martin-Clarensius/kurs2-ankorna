@@ -60,8 +60,8 @@ Molnbrandväggen har inga inkommande regler. Den privata trafiken på 172.20.1.x
 - Borttaget: inga regler.
 - Kvar att besluta: molnregel 1 (D7, 0.0.0.0/0) är bredare än den smala D7-regeln.
 
-## Att fylla i / kontrollera
+## Kommentarer
 
-- ⟨Varför har loggflödet beteckningen F4 och inte D-nummer?⟩
+- Loggflödet heter F4 och inte D-nummer eftersom beteckningen kommer från teamets flödestabell (`vecka-4/flodestabell.md`), där loggflödet till loggservern är F4. D-numren är den här serverns egna flöden. När D5 (syslog i klartext, tcp 514) ersattes av syslog över TLS (tcp 6514) fick regeln flödestabellens beteckning F4.
 - D7 kontrollerat 2026-11-17: paketuppdateringarna stoppades av nftables (ingen tcp/443-regel i kedjan `ut`, `dnf makecache` gav timeout). Löst med D7 till 146.75.122.132 (se tabellen ovan). `dnf makecache` fungerar.
-- ⟨Egna motiveringar: varför just dessa DNS- och NTP-adresser?⟩
+- DNS (D3) går bara till de två DNS-servrarna i labbmiljön, 185.12.64.1 och 185.12.64.2, och NTP (D4) bara till de tidskällor servern använder (2.28.43.156 och Hetzners 213.239.239.0/24). Motiveringarna står i `regelforklaring.md` (D3, D4). Varför just adressen 2.28.43.156 valdes är inte dokumenterat.
