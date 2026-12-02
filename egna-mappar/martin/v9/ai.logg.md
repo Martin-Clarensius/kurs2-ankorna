@@ -7,7 +7,7 @@ AI-verktyg: Claude
 
 Utkast skrivet av Claude (AI) utifrån loggen i den här filen.
 
-Jag använde AI den 30 november för att planera efter Peters återkoppling på den muntliga valideringen och för att rätta loggprefixen, lägga till `ct state invalid drop` och rätta testfallen. Den 2 december har AI skrivit utkast till korsningstabell, körschema och beslutslista. Kommandona körde jag själv på servern, och jag bestämde att utgå från regelverket som körs och att port 514 inte ska användas.
+Jag använde AI den 30 november för att planera efter Peters återkoppling på den muntliga valideringen och för att rätta loggprefixen, lägga till `ct state invalid drop` och rätta testfallen. Den 2 december har AI skrivit utkast till korsningstabell, beslutslista och beslutsunderlag och fyllt i motiveringarna i regelförklaringen och platshållarna i mina filer från dokumenterat underlag. Kommandona körde jag själv på servern, och jag bestämde att utgå från regelverket som körs och att port 514 inte ska användas.
 
 ---
 
@@ -15,7 +15,7 @@ Jag använde AI den 30 november för att planera efter Peters återkoppling på 
 
 Varje dags avsnitt är ett utkast skrivet av Claude (AI) utifrån dagens chatt, som jag granskar och godkänner innan det sparas i repot.
 
-Tiderna är svensk tid. "Prompt" är vad jag frågade, "AI:ns svar" är en kort sammanfattning av svaret, och "Rättelse / min kontroll" är vad jag gjorde med svaret.
+Tiderna är svensk tid. För de rader där klockslag saknas fanns tiden inte sparad, och jag har inte gissat den. "Prompt" är vad jag frågade, "AI:ns svar" är en kort sammanfattning av svaret, och "Rättelse / min kontroll" är vad jag gjorde med svaret.
 
 ### 2026-11-30 (måndag)
 
@@ -66,6 +66,19 @@ Jag bollade problemen med AI steg för steg. AI gav förslag och kommandon, och 
 - **Prompt (15:23):** Jag frågade om kollegan bara skulle köra raden i sin labbterminal.
 - **AI:ns svar:** Testet måste köras från management, eftersom jump släpps in av D1 och inte säger något om F6. AI skrev ett utkast till meddelande med testkommandot.
 - **Status:** F4 och F6 är inte testade ännu.
+
+---
+
+### 2026-12-02 (onsdag)
+
+Utkast skrivet av Claude (AI) utifrån dagens chatt.
+
+AI skrev utkast till veckans underlag och fyllde i platshållare från det som redan var dokumenterat. Jag läste filerna i VS Code, bestämde vad som skulle stå som beslut och körde pushen själv. Per sammanfogade pull request #61 till `main`.
+
+#### 1. Genomgång av vad som återstod (13:02)
+- **Prompt (13:02):** Jag bad AI gå igenom kurs 2 och säkerställa att vi kunde lämna in.
+- **AI:ns svar:** En lista över stegen i Canvas-uppgiften och platshållare som fanns kvar i repot.
+- **Min kontroll:** Jag avgränsade det till mina egna filer.
 
 ---
 
